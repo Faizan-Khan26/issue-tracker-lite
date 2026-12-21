@@ -128,7 +128,7 @@ export const updateIssue = async (req, res, next) => {
     }
 
     const issue = await Issue.findByIdAndUpdate(req.params.id, updates, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
 
